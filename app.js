@@ -7,7 +7,8 @@ const app = express();
 const port = process.env.PORT || 3000;
 app.use(express.json());
 app.use((req, res, next) => {
-  console.log(req.method);
+  const s=req.originalUrl;
+  if(s!=="/health")console.log(req.method,s);
   next();
 });
 app.get('/health', (req, res) => {
