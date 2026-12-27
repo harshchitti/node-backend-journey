@@ -10,6 +10,9 @@ app.use((req, res, next) => {
   console.log(req.method);
   next();
 });
+app.get('/health', (req, res) => {
+  res.status(200).json({ status: 'ok' });
+});
 app.use('/',authRouter);
 app.use('/rooms',roomsRouter);
 app.use('/booking',bookingsRouter);
