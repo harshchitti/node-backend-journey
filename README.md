@@ -47,7 +47,8 @@ POST /booking
 | Maximum 2 hours | ✅ | — |
 | One active booking at a time | ✅ | — (admins block rooms for maintenance) |
 | No overlap with a confirmed booking | ✅ | ✅ |
-| Cancel only own bookings | ✅ | in progress: admins can cancel any booking |
+| Cancel bookings | Own bookings only | Any booking |
+| Cancel after the booking has ended | ❌ (409) | ❌ (409) |
 
 ## API
 
@@ -138,7 +139,7 @@ The suite is safe to run repeatedly against the same server; a connection leak w
 
 ## Roadmap
 
-- [ ] Admins cancel any booking (audit via `performed_by`)
+- [✅] Admins cancel any booking (audit via `performed_by`)
 - [ ] Availability endpoint for a room and date
 - [ ] Index on `bookings (room_id, start_time)` for the overlap query
 - [ ] Deployment
